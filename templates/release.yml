@@ -1,0 +1,35 @@
+# Copy to <project>/.github/workflows/windows-release.yml, keep one build/files pair.
+name: Windows release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    uses: CinematicGenius007/scoop-bucket/.github/workflows/windows-release.yml@main
+    with:
+      name: myapp
+
+      # Rust
+      build: cargo build --release --locked
+      files: |
+        target/release/myapp.exe
+        README.md
+        LICENSE
+
+      # Go
+      # build: go build -trimpath -ldflags "-s -w" -o myapp.exe .
+      # files: |
+      #   myapp.exe
+
+      # Bun single-file executable (add `npm i -g bun` as the first build line)
+      # build: |
+      #   npm i -g bun
+      #   bun install --frozen-lockfile
+      #   bun build --compile src/index.ts --outfile myapp.exe
+      # files: |
+      #   myapp.exe

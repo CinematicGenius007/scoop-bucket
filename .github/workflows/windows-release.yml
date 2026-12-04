@@ -1,0 +1,55 @@
+# Reusable workflow: build on Windows, zip, attach to the GitHub release of the pushed tag.
+# Projects call it from a few lines; see templates/release.yml.
+name: Windows release
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: App name, used in the zip file name.
+        required: true
+        type: string
+      build:
+        description: PowerShell commands that build the app.
+        required: true
+        type: string
+      files:
+        description: Files or folders to put at the root of the zip, one per line.
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Require a version tag
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -notmatch '^refs/tags/v\d') { throw "Run this on a v* tag, not $env:GITHUB_REF" }
+      - name: Build
+        shell: pwsh
+        run: ${{ inputs.build }}
+      - name: Package and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ inputs.name }}
+          FILES: ${{ inputs.files }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $zip = "$env:APP-$($tag.Substring(1))-windows-x64.zip"
+          New-Item -ItemType Directory stage | Out-Null
+          $env:FILES -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ } |
+              ForEach-Object { Copy-Item $_ stage -Recurse -ErrorAction Stop }
+          Compress-Archive -Path stage/* -DestinationPath $zip
+          # Another job may create the same release at the same time, so a failed create is fine.
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) { gh release create $tag --title $tag --generate-notes --verify-tag }
+          gh release upload $tag $zip --clobber
+          exit $LASTEXITCODE
