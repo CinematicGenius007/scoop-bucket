@@ -1,12 +1,12 @@
 {
-    "version": "0.2.1",
+    "version": "0.3.0",
     "description": "Read-only disk-space explorer for the command line and AI agents",
     "homepage": "https://dredge-site.vercel.app",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/CinematicGenius007/dredge/releases/download/v0.2.1/dredge-v0.2.1-x86_64-pc-windows-msvc.zip",
-            "hash": "300906d8d6108b3206b6535f688d92b7a54b2e57fd32be979c891df34d432622"
+            "url": "https://github.com/CinematicGenius007/dredge/releases/download/v0.3.0/dredge-v0.3.0-x86_64-pc-windows-msvc.zip",
+            "hash": "421fe52c5dbd9cbdb174c96ed160057574537a83c81113dae0d79dcebdb1ffeb"
         }
     },
     "bin": "dredge.exe",
