@@ -1,0 +1,22 @@
+{
+    "version": "2.1.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/CinematicGenius007/back-channel/releases/download/v2.1.0/bch_2.1.0_windows_amd64.zip",
+            "bin": [
+                "bch.exe"
+            ],
+            "hash": "aef7f508e6b265ff55a28fdb48ad91998ef505f501805893fedc0199b9b4f3a1"
+        },
+        "arm64": {
+            "url": "https://github.com/CinematicGenius007/back-channel/releases/download/v2.1.0/bch_2.1.0_windows_arm64.zip",
+            "bin": [
+                "bch.exe"
+            ],
+            "hash": "56f6c470b2740413ca2d8a8e731db3cb366b9272f992f43c284ad3856e86c0ab"
+        }
+    },
+    "homepage": "https://github.com/CinematicGenius007/back-channel",
+    "license": "MIT",
+    "description": "Private, self-hosted channels for text, clipboard and files between your machines"
+}
