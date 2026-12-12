@@ -1,0 +1,32 @@
+{
+    "version": "0.4.0",
+    "description": "Local-first meeting notes and dictation. Records, transcribes and summarizes on your computer.",
+    "homepage": "https://github.com/CinematicGenius007/minutae",
+    "license": "MIT",
+    "notes": [
+        "Minutae keeps its data in %APPDATA%\\Minutae, so updates and uninstalls leave it alone.",
+        "Update with: scoop update minutae"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/CinematicGenius007/minutae/releases/download/v0.4.0/Minutae_0.4.0_x64-portable.zip",
+            "hash": "e75311c51b050b85f3895f0eb1669e6a7b19057ef14a6fb97b7c0d47eb823772"
+        }
+    },
+    "shortcuts": [
+        [
+            "Minutae.exe",
+            "Minutae"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/CinematicGenius007/minutae"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/CinematicGenius007/minutae/releases/download/v$version/Minutae_$version_x64-portable.zip"
+            }
+        }
+    }
+}
