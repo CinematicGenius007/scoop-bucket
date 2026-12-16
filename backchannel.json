@@ -1,12 +1,12 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Desktop client for backchannel",
   "homepage": "https://github.com/CinematicGenius007/back-channel",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/CinematicGenius007/back-channel/releases/download/v2.1.0/backchannel-desktop_2.1.0_windows_amd64.zip",
-      "hash": "81a328fd399d006d0ff2074f706bfc1559a5d2edfc567b49d849b34c1d3d61c4"
+      "url": "https://github.com/CinematicGenius007/back-channel/releases/download/v2.1.1/backchannel-desktop_2.1.1_windows_amd64.zip",
+      "hash": "d3a4cf1dcaeb854a092bf8a303749b4ee824bbfdc82e46626ba4fabf7909c7c3"
     }
   },
   "shortcuts": [
